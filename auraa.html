@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AURA ENGINE AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#05030a;
+  --bg2:#080510;
+  --bg3:#0c0818;
+  --card:#110d1e;
+  --card2:#181028;
+  --rose:#ff5577;
+  --rose2:#ff99aa;
+  --rose-bg:rgba(255,85,119,0.15);
+  --rose-bd:rgba(255,85,119,0.4);
+  --gold:#f09840;
+  --gold2:#ffbe70;
+  --gold-bg:rgba(240,152,64,0.15);
+  --gold-bd:rgba(240,152,64,0.4);
+  --lav:#aa88ff;
+  --lav2:#ccbbff;
+  --lav-bg:rgba(170,136,255,0.12);
+  --lav-bd:rgba(170,136,255,0.35);
+  --mint:#33ddaa;
+  --mint-bg:rgba(51,221,170,0.12);
+  --mint-bd:rgba(51,221,170,0.35);
+  --t1:#ffffff;
+  --t2:#e8e0f8;
+  --t3:#c0b0d8;
+  --t4:#806888;
+  --bd:rgba(255,255,255,0.1);
+  --bd2:rgba(255,255,255,0.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:#05030a;color:#ffffff;min-height:100vh;overflow-x:hidden;font-size:18px;line-height:1.7}
+
+/* ─── SPLASH ─── */
+#splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem 1.25rem;text-align:center;position:relative;overflow:hidden;background:#05030a}
+.glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(120px);opacity:0.12}
+.g1{width:550px;height:550px;background:#ff3355;top:-15%;left:-20%;animation:d1 10s ease-in-out infinite alternate}
+.g2{width:480px;height:480px;background:#8855ff;bottom:-15%;right:-20%;animation:d2 12s ease-in-out infinite alternate}
+.g3{width:350px;height:350px;background:#ff8822;top:50%;left:50%;transform:translate(-50%,-50%);animation:d1 14s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(30px,20px)}}
+@keyframes d2{to{transform:translate(-25px,-30px)}}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.s-eye{font-size:12px;font-weight:500;letter-spacing:.4em;color:#ff99aa;text-transform:uppercase;margin-bottom:.75rem;animation:fu .7s ease forwards .2s;opacity:0}
+.s-logo{font-family:‘Cormorant Garamond’,serif;font-size:clamp(44px,11vw,110px);font-weight:300;color:#ffffff;line-height:.9;letter-spacing:-2px;animation:fu .7s ease forwards .4s;opacity:0}
+.s-logo em{font-style:italic;color:#ff5577}
+.s-eng{font-family:‘Cormorant Garamond’,serif;font-size:clamp(18px,4vw,36px);font-weight:300;color:#aa88ff;letter-spacing:.22em;font-style:italic;margin-top:4px;animation:fu .7s ease forwards .55s;opacity:0}
+.s-tag{font-size:12px;font-weight:300;letter-spacing:.18em;color:#806888;text-transform:uppercase;margin-top:.4rem;animation:fu .7s ease forwards .7s;opacity:0}
+.s-line{width:36px;height:1px;background:#ff5577;margin:.75rem auto;animation:fu .7s ease forwards .85s;opacity:0}
+.s-desc{font-family:‘Cormorant Garamond’,serif;font-size:clamp(14px,3.5vw,22px);font-style:italic;font-weight:300;color:#e8e0f8;max-width:440px;line-height:1.6;margin-bottom:.75rem;animation:fu .7s ease forwards 1s;opacity:0}
+.s-edge{display:inline-block;background:#ff557722;border:2px solid #ff5577;border-radius:14px;padding:9px 18px;font-size:13px;color:#ff99aa;font-weight:500;margin-bottom:1rem;animation:fu .7s ease forwards 1.1s;opacity:0}
+
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:480px;width:100%;animation:fu .7s ease forwards 1.25s;opacity:0}
+@media(max-width:400px){.path-grid{grid-template-columns:1fr 1fr}}
+.pc{background:#2a0a20;border:3px solid #ff5577;border-radius:16px;padding:1.25rem 1rem;cursor:pointer;transition:all .25s;text-align:left;-webkit-tap-highlight-color:rgba(255,85,119,0.3)}
+.pc:hover{background:#261840;border-color:#ff99aa;transform:translateY(-2px)}
+.pc:active{background:#261840;border-color:#ff99aa;}
+.pc-icon{font-size:20px;margin-bottom:8px;display:block}
+.pc-title{font-family:‘Cormorant Garamond’,serif;font-size:18px;font-weight:500;color:#ffffff;margin-bottom:5px}
+.pc-desc{font-size:13px;color:#c0b0d8;font-weight:300;line-height:1.45}
+
+/* ─── APP SHELL ─── */
+#app{display:none;min-height:100vh;flex-direction:column;background:#05030a}
+.app-bar{background:#080510;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.18)}
+.app-logo{font-family:‘Cormorant Garamond’,serif;font-size:21px;font-weight:300;color:#ffffff}
+.app-logo em{font-style:italic;color:#ff5577}
+.app-eng{font-size:11px;letter-spacing:.22em;color:#aa88ff;font-family:‘Cormorant Garamond’,serif;font-style:italic;display:block;margin-top:2px}
+.prog-wrap{flex:1;max-width:160px}
+.prog-label{font-size:12px;color:#806888;text-align:right;margin-bottom:6px}
+.prog-track{height:3px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#ff5577,#f09840);border-radius:3px;transition:width .4s}
+
+.nav-wrap{background:#080510;border-bottom:1px solid rgba(255,255,255,0.18);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
+.nav-wrap::-webkit-scrollbar{display:none}
+.nt{flex:0 0 auto;font-size:14px;font-weight:400;color:#806888;padding:14px 16px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:‘Outfit’,sans-serif}
+.nt:hover{color:#e8e0f8}
+.nt.active{color:#ff99aa;border-bottom-color:#ff5577}
+.nt.done{color:#33ddaa}
+.nt.done::after{content:’ ✓’;font-size:11px}
+
+/* ─── SECTION ─── */
+.sec-wrap{flex:1;padding:2rem 1.5rem 5rem;max-width:720px;margin:0 auto;width:100%;background:#05030a}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:1.25rem}
+.b-rose{background:#ff557726;color:#ff99aa;border:1px solid #ff557766}
+.b-lav{background:#aa88ff1f;color:#ccbbff;border:1px solid #aa88ff59}
+.b-gold{background:#f0984026;color:#ffbe70;border:1px solid #f0984066}
+.b-mint{background:#33ddaa1f;color:#33ddaa;border:1px solid #33ddaa59}
+
+.sec-title{font-family:‘Cormorant Garamond’,serif;font-size:clamp(32px,7vw,50px);font-weight:300;color:#ffffff;line-height:1.05;margin-bottom:12px}
+.sec-title em{font-style:italic;color:#ff5577}
+.sec-desc{font-size:18px;color:#e8e0f8;line-height:1.8;margin-bottom:2rem;font-weight:300;max-width:580px}
+
+.tool-bar{background:#aa88ff1f;border:1px solid #aa88ff59;border-radius:14px;padding:16px 18px;margin-bottom:1.75rem}
+.tool-bar-lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ccbbff;margin-bottom:8px}
+.tool-bar-txt{font-size:16px;color:#e8e0f8;font-weight:300;line-height:1.65}
+.tool-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.chip{padding:8px 18px;border-radius:20px;font-size:14px;font-weight:500;background:#181028;border:1px solid #aa88ff59;color:#ccbbff}
+
+.persona-bar{background:#aa88ff1f;border:1px solid #aa88ff59;border-radius:14px;padding:14px 18px;margin-bottom:1.75rem;display:none}
+.persona-bar.show{display:block}
+.pb-lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ccbbff;margin-bottom:5px}
+.pb-txt{font-size:15px;color:#e8e0f8;font-weight:300;line-height:1.55}
+
+/* ─── INPUTS ─── */
+.field{margin-bottom:1.5rem}
+.fl{font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#e8e0f8;display:block;margin-bottom:10px}
+
+input[type=text],textarea{
+width:100%;padding:15px 18px;
+font-family:‘Outfit’,sans-serif;font-size:17px;font-weight:300;
+color:#ffffff;background:#110d1e;
+border:1px solid rgba(255,255,255,0.18);border-radius:14px;
+outline:none;transition:all .2s;-webkit-appearance:none;
+}
+input[type=text]:focus,textarea:focus{border-color:#ff5577;box-shadow:0 0 0 3px rgba(255,85,119,0.15);background:#181028}
+textarea{resize:vertical;min-height:90px;line-height:1.65}
+input[type=text]::placeholder,textarea::placeholder{color:#806888}
+
+.tags-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+.tag{padding:11px 22px;border-radius:22px;font-size:15px;font-weight:400;border:1px solid rgba(255,255,255,0.18);background:#110d1e;color:#e8e0f8;cursor:pointer;transition:all .18s;font-family:‘Outfit’,sans-serif}
+.tag:hover{border-color:#ff5577;color:#ff99aa}
+.tag.on{background:#ff557726;border-color:#ff5577;color:#ff99aa}
+.tag.single.on{background:#aa88ff1f;border-color:#aa88ff;color:#ccbbff}
+.tag.thread.on{background:#33ddaa1f;border-color:#33ddaa;color:#33ddaa}
+
+/* ─── FORMAT BUTTONS ─── */
+.fmt-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media(max-width:480px){.fmt-row{grid-template-columns:1fr}}
+.fmt-btn{padding:20px 14px;border-radius:16px;font-family:‘Outfit’,sans-serif;border:1px solid rgba(255,255,255,0.18);background:#110d1e;color:#e8e0f8;cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden}
+.fmt-btn:hover{border-color:#ff557766;background:#181028;color:#ff99aa}
+.fmt-btn.active{border-color:#ff557766;background:#ff557726;color:#ff99aa}
+.fmt-btn:disabled{opacity:.4;cursor:not-allowed}
+.fmt-icon{font-size:26px;display:block;margin-bottom:8px}
+.fmt-label{font-size:16px;font-weight:600;display:block;margin-bottom:5px}
+.fmt-sub{font-size:14px;color:#806888;font-weight:300}
+.fmt-btn.active .fmt-sub{color:#ff5577}
+
+/* ─── MAIN GEN BUTTON ─── */
+.gen-btn{width:100%;padding:20px;font-family:‘Outfit’,sans-serif;font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:white;border:none;border-radius:14px;cursor:pointer;transition:all .2s;margin-top:1.5rem}
+.gen-btn:hover{opacity:.88;transform:translateY(-1px)}
+.gen-btn:active{transform:scale(.99)}
+.gen-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.g-rose{background:linear-gradient(135deg,#ff5577,#cc1133)}
+.g-lav{background:linear-gradient(135deg,#aa88ff,#5522cc)}
+.g-gold{background:linear-gradient(135deg,#f09840,#bb5500)}
+.g-mint{background:linear-gradient(135deg,#33ddaa,#009966)}
+
+/* ─── OUTPUT ─── */
+.out-wrap{margin-top:1.75rem}
+.out-card{background:#110d1e;border:1px solid rgba(255,255,255,0.18);border-radius:18px;overflow:hidden}
+.out-head{padding:15px 20px;background:#0c0818;border-bottom:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.out-title{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c0b0d8}
+.out-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.sm-btn{padding:9px 18px;font-family:‘Outfit’,sans-serif;font-size:14px;font-weight:400;border:1px solid rgba(255,255,255,0.18);border-radius:20px;background:#181028;color:#e8e0f8;cursor:pointer;transition:all .15s}
+.sm-btn:hover{border-color:#ff5577;color:#ff99aa}
+
+.mis-btn{padding:10px 22px;font-family:‘Outfit’,sans-serif;font-size:14px;font-weight:600;border:1px solid #f0984066;border-radius:20px;background:#f0984026;color:#ffbe70;cursor:pointer;transition:all .2s}
+.mis-btn:hover{background:linear-gradient(135deg,#f09840,#bb5500);color:white;border-color:transparent;transform:translateY(-1px)}
+.mis-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.out-body{padding:1.75rem;font-size:18px;line-height:1.95;color:#e8e0f8;font-weight:300;max-height:700px;overflow-y:auto}
+.out-body::-webkit-scrollbar{width:4px}
+.out-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.18);border-radius:2px}
+.out-empty{color:#806888;font-style:italic;font-family:‘Cormorant Garamond’,serif;font-size:18px}
+
+.out-lbl{font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#ff99aa;margin:1.5rem 0 8px;display:block}
+.out-lbl:first-child{margin-top:0}
+.out-h2{font-family:‘Cormorant Garamond’,serif;font-size:28px;font-weight:500;color:#ffffff;margin:2rem 0 .6rem;font-style:italic;display:block}
+.out-hr{border:none;border-top:1px solid rgba(255,255,255,0.18);margin:1.5rem 0;display:block}
+.out-strong{color:#ffffff;font-weight:600}
+
+/* ─── CTA STRIP ─── */
+.cta-strip{background:#0c0818;border-top:1px solid rgba(255,255,255,0.18);padding:1.5rem 1.75rem}
+.cta-strip-lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ff99aa;margin-bottom:14px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:520px){.cta-row{grid-template-columns:1fr}}
+.cta-box{background:#181028;border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px 16px}
+.cta-box-lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#806888;margin-bottom:8px}
+.cta-box-val{font-size:16px;color:#e8e0f8;line-height:1.6;font-weight:300}
+.kw-big{font-size:28px;font-weight:700;color:#ff99aa;letter-spacing:.05em;line-height:1}
+
+.out-foot{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.18);background:#0c0818;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.next-btn{padding:14px 32px;font-family:‘Outfit’,sans-serif;font-size:15px;font-weight:500;letter-spacing:.06em;color:white;background:linear-gradient(135deg,#ff5577,#cc1133);border:none;border-radius:22px;cursor:pointer;transition:all .2s}
+.next-btn:hover{opacity:.88;transform:translateX(2px)}
+.copied{font-size:13px;color:#33ddaa;opacity:0;transition:opacity .3s}
+.copied.show{opacity:1}
+
+/* ─── LOADING ─── */
+.loading-box{padding:3.5rem;display:flex;flex-direction:column;align-items:center;gap:20px}
+.loading-txt{font-family:‘Cormorant Garamond’,serif;font-size:22px;font-style:italic;color:#c0b0d8;font-weight:300}
+.dots{display:flex;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;animation:dp 1.4s ease infinite}
+.dot:nth-child(1){background:#ff5577}
+.dot:nth-child(2){background:#f09840;animation-delay:.2s}
+.dot:nth-child(3){background:#aa88ff;animation-delay:.4s}
+@keyframes dp{0%,80%,100%{opacity:.15;transform:scale(.6)}40%{opacity:1;transform:scale(1)}}
+
+/* ─── HINT BAR ─── */
+.hint{background:#f0984026;border:1px solid #f0984066;border-radius:12px;padding:14px 18px;font-size:15px;color:#ffbe70;font-weight:300;line-height:1.55;margin-top:1rem}
+
+@media(max-width:480px){
+.sec-wrap{padding:1.5rem 1rem 5rem}
+.sec-title{font-size:32px}
+.out-body{font-size:17px;padding:1.25rem}
+.cta-strip{padding:1.25rem}
+}
+</style>
+
+</head>
+<body>
+
+<!-- SPLASH -->
+
+<div id="splash">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <p class="s-eye">The Full Content & Sales System</p>
+  <h1 class="s-logo">AURA <em>ENGINE</em></h1>
+  <p class="s-eng">AI</p>
+  <p class="s-tag">Create &rarr; Convert &rarr; Close</p>
+  <div class="s-line"></div>
+  <p class="s-desc">Not just visuals. A complete content system that gives you the post, the caption, the CTA, and the DM — every single time.</p>
+  <div class="s-edge">This is your edge</div>
+  <div class="path-grid">
+    <div class="pc" id="btn-beginner">
+      <span class="pc-icon">✦</span>
+      <div class="pc-title">I'm just starting out</div>
+      <p class="pc-desc">Build your AI persona first, then your full content system</p>
+    </div>
+    <div class="pc" id="btn-existing">
+      <span class="pc-icon">◈</span>
+      <div class="pc-title">I have an AI twin</div>
+      <p class="pc-desc">Skip setup — go straight into content that sells</p>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+
+<div id="app">
+  <header class="app-bar">
+    <div>
+      <div class="app-logo">AURA <em>ENGINE</em></div>
+      <span class="app-eng">AI</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label">Step <span id="snum">1</span> of <span id="stotal">7</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pfill" style="width:14%"></div></div>
+    </div>
+  </header>
+  <nav class="nav-wrap" id="nav-wrap"></nav>
+  <main class="sec-wrap" id="sec-wrap"></main>
+</div>
+
+<script>
+const API_KEY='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';
+
+// Global click handler for Netlify CSP compatibility
+document.addEventListener('click', function(e) {
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  e.preventDefault();
+  var action = el.getAttribute('data-action');
+  var arg = el.getAttribute('data-arg');
+  if (action === 'goTo') goTo(parseInt(arg));
+  else if (action === 'doGen') doGen();
+  else if (action === 'doCopy') doCopy();
+  else if (action === 'doRegen') doRegen();
+  else if (action === 'genDaily') genDaily(arg, el);
+  else if (action === 'makeItSell') makeItSell();
+  else if (action === 'regenDaily') regenDaily();
+  else if (action === 'cpTxt') cpTxt(saved[arg] || '');
+  else if (action === 'togM') { var p=arg.split('|'); togM(p[0],p[1],p[2],el); }
+  else if (action === 'togS') { var p=arg.split('|'); togS(p[0],p[1],p[2],el); }
+  else if (action === 'togT') { var p=arg.split('|'); togT(p[0],p[1],p[2],el); }
+});
+
+const PATHS={
+  beginner:['identity','daily','stories','captions','threads','dms','plan'],
+  existing:['daily','stories','captions','threads','dms','plan']
+};
+
+const NICHES=['Faceless income','Affiliate marketing','Digital marketing','Mum life','AI content','Soft luxury','Quote pages','Travel','Beauty','Business','UGC','Baddie','ASMR','Coffee'];
+const STYLES=['Motivational','Inspirational','Income reveal','Relatable struggle','Progress & results','Behind the scenes','Day in the life','Fun & playful','Hard honest moment','Transformation','ASMR / aesthetic','Buyer curiosity'];
+const THREAD_TYPES=['Motivational','Educational','Soft sell','This or That','Unpopular opinion','Fun & random','Daily mum life','Income truth','Hot take','Behind the scenes'];
+
+const SECTIONS={
+
+identity:{
+  tab:'AI Identity',badge:'Foundation',bc:'b-rose',gc:'g-rose',
+  title:'Build your <em>AI identity</em>',
+  desc:'Start here. We build her visual look first — a detailed avatar prompt you can paste directly into Higgsfield, OpenArt, Gemini, or Google Flow. Then her full persona so every piece of content feels consistent.',
+  showTools:true,
+  inputs:[
+    {id:'skin',label:'Skin tone',type:'single',opts:['Fair','Light','Medium','Olive','Tan','Brown','Deep brown','Ebony']},
+    {id:'hair',label:'Hair',type:'single',opts:['Long blonde','Long brunette','Long black','Auburn waves','Short bob','Curly natural','Sleek straight','Balayage']},
+    {id:'style',label:'Her style',type:'single',opts:['Soft luxury','Minimal chic','Baddie glam','Aesthetic','Girl boss','Dark & moody','Coastal casual','Clean girl']},
+    {id:'niche',label:'Her niche (pick all that apply)',type:'multi',opts:NICHES},
+    {id:'extra',label:'Anything extra about her? (optional)',type:'input',placeholder:'e.g. mum of two, earns from her phone, loves iced coffee, based in New Zealand...'}
+  ],
+  btn:'Create my persona & avatar prompt',saveKey:'persona',
+  prompt:(d,s)=>`Create a full AI content persona. Use clear section headers. Write warmly and specifically — make it feel like a real person, not a template.
+
+Skin tone: ${d.skin||'medium'}
+Hair: ${d.hair||'long brunette'}
+Style: ${d.style||'soft luxury'}
+Niche: ${d.niche||'faceless income, affiliate marketing'}
+Extra context: ${d.extra||'none'}
+
+## Avatar Creation Prompt
+Write a long, detailed, paste-ready prompt for Higgsfield, OpenArt, Gemini, or Google Flow.
+
+Cover all of the following in detail:
+Physical description: skin tone, face shape, facial features (eyes, lips, brows), hair (style, length, texture, movement)
+Expression: confident but soft, approachable, aspirational — not posed or stiff
+Outfit: describe every piece in full — top, bottoms or dress, shoes, accessories, jewellery, bag if any — all specific to her style
+Camera: shot type (e.g. medium portrait, waist-up editorial shot), lens feel (e.g. 85mm portrait lens, shallow depth of field), framing
+Setting: specific beautiful environment matching her niche — describe what is visible in the background
+Lighting: cinematic and specific (e.g. warm golden hour light from a window on the left, soft diffused studio light, blue-hour outdoor glow)
+Mood: the feeling of the image in one sentence
+
+End the entire prompt with: photorealistic, ultra high quality, cinematic lighting, sharp focus, 4K resolution.
+
+## Her Name & Visual Identity
+A beautiful memorable name. What her feed looks like at a glance. The feeling someone gets when they first land on her page.
+
+## Her Lifestyle & World
+Where she lives. What her home looks like. A typical Tuesday. How she earns. What she values most. Specific and real — not generic lifestyle filler.
+
+## Her Personality & Voice
+How she talks. Exact words she uses. What she NEVER says. Then 5 actual caption sentences written in her real voice — warm, honest, occasionally vulnerable.
+
+## Her Content Pillars (3 pillars)
+For each: the pillar name, why her audience loves it, 2 specific post ideas.
+
+## Her Audience
+Who follows her. Age and energy. What they want from her. The emotions she triggers — desire, comfort, belonging, motivation.
+
+## Her Brand Rules
+3 things she always does. 3 things she never does. Her one unforgettable signature detail.`
+},
+
+daily:{
+  tab:'Daily Post',badge:'Your Edge',bc:'b-rose',gc:'g-rose',
+  title:'Daily post <em>engine</em>',
+  desc:'Pick your niches and content style. Choose Reel or Carousel. Generate your visual brief — then hit "Make it sell" to get your caption and CTA.',
+  inputs:[
+    {id:'niches',label:'Your niches & vibes (pick all that match you)',type:'multi',opts:NICHES},
+    {id:'style',label:'Content style',type:'single',opts:STYLES}
+  ],
+  btn:null,saveKey:'daily',prompt:null
+},
+
+stories:{
+  tab:'Stories',badge:'Section 3',bc:'b-gold',gc:'g-gold',
+  title:'Story slides that <em>sell</em>',
+  desc:'Enter your product details. Get 7 story slides designed to make your audience feel they need this right now — with image prompts, text overlays, and engagement stickers.',
+  inputs:[
+    {id:'content_type',label:'What type is this?',type:'single',opts:['Digital product','Course','Affiliate product','Free guide','Service','Coaching']},
+    {id:'product_name',label:'Product or course name',type:'input',placeholder:'e.g. Aura Engine AI, The Passive Income Blueprint...'},
+    {id:'product_about',label:'What does it do? (keep it brief)',type:'textarea',placeholder:'e.g. helps faceless creators build a content system that generates leads and sales on autopilot without showing their face...'},
+    {id:'story_cta',label:'What do you want them to do at the end?',type:'input',placeholder:'e.g. DM me AURA, tap the link in bio, reply YES...'}
+  ],
+  btn:'Build my story sequence',saveKey:'stories',
+  prompt:(d,s)=>`Create a 7-slide Instagram story sequence. Every single slide must build desire and make someone feel "I need this."
+
+Type: ${d.content_type||'digital product'}
+Product name: ${d.product_name||'Aura Engine AI'}
+What it does: ${d.product_about||'helps AI creators build a content system that generates leads and sales on autopilot'}
+Final CTA: ${d.story_cta||'DM me AURA'}
+Persona: ${s.persona?s.persona.substring(0,400)+'...':'Soft luxury faceless AI creator, warm, real, mum energy'}
+
+Rules:
+— Always say "same person from the reference image" in every image prompt — never physical descriptions, never a name
+— Outfit must be described in full every time: specific items, fabric, fit, accessories — matching her vibe
+— Image prompts must include: camera shot type, camera angle, lens feel, and lighting — be specific
+— Prompts are paste-ready for Higgsfield, OpenArt, Gemini, or Google Flow
+— Text overlays: short, punchy, emotionally powerful — maximum 10 words — readable on mobile
+— Each slide must pull them to tap through to the next one
+— Do NOT include colour palettes or font recommendations anywhere
+
+For each slide:
+
+**Story [number]: [Slide title]**
+AI Image Prompt: Same person from the reference image — [outfit: specific items, fabric, fit, accessories] — [setting: exact location and what is visible] — [camera: shot type e.g. medium close-up, over-the-shoulder, low angle portrait] — [lighting: specific e.g. warm golden window light, moody candlelit room, bright airy morning sun] — [mood] — photorealistic, ultra high quality, cinematic, 4K.
+Text Overlay: [Exact words — maximum 10 words]
+Engagement Sticker: [Choose one: POLL (exact question + 2 options) / QUIZ (question + 4 options + correct answer) / QUESTION BOX (exact prompt text) / EMOJI SLIDER (question + emoji) / NONE (say why it works better without one)]
+
+Story structure:
+Slide 1: Pattern interrupt — stops them cold, forces the tap
+Slide 2: The pain — the exact problem they are living right now, make it feel personal
+Slide 3: The shift — what is now possible, what changed
+Slide 4: What ${d.product_name||'this'} actually gives them — specific and real, not vague
+Slide 5: Proof — a result, a win, a real transformation moment
+Slide 6: Objection crusher — address the exact thing holding them back
+Slide 7: CTA — warm, clear, a little urgent. ${d.story_cta||'DM me AURA'}`
+},
+
+captions:{
+  tab:'Captions',badge:'Section 4',bc:'b-rose',gc:'g-rose',
+  title:'Caption <em>system</em>',
+  desc:'Three caption versions for any post. Story, confession, and day-in-the-life. Minimum 1000 characters each. Written like a real human who has actually lived this.',
+  inputs:[
+    {id:'cap_topic',label:'Post topic or personal moment',type:'textarea',placeholder:'e.g. the day I got my first sale while my kids were at the park, the moment I decided to go faceless...'},
+    {id:'cap_keyword',label:'Comment keyword',type:'input',placeholder:'e.g. INCOME, AURA, GUIDE, FREE...'}
+  ],
+  btn:'Write my captions',saveKey:'captions',
+  prompt:(d,s)=>`Write 3 caption versions. Each must be minimum 1200 characters. Clear label before each one.
+
+Topic: "${d.cap_topic||'getting my first passive income sale'}"
+Comment keyword: ${d.cap_keyword||'INCOME'}
+Persona: ${s.persona?s.persona.substring(0,300)+'...':'warm, real, mum-coded, soft luxury, faceless creator'}
+
+Non-negotiable rules:
+— Written like a real human — not a marketer, not a coach, not a brand
+— Zero "hey guys", zero "I'm so excited to share", zero "in this post I will"
+— Minimum 1200 characters each — this is a hard limit, do not go under
+— Include a genuine emotion in every caption: joy, doubt, fear, pride, exhaustion, or hope
+— Buyer psychology woven in naturally — transformation, desire, social proof, curiosity, FOMO
+— End every caption naturally with: comment ${d.cap_keyword||'INCOME'} below and I'll send you [something genuinely valuable]
+— Do NOT include any colour palettes, font types, or design suggestions
+
+---
+CAPTION 1 — THE STORY
+A specific personal story. Real moment, real feeling, real before and after. Slow build. Small human details that make the reader feel like they are there. The kind of caption people read all the way to the end without realising how long it is.
+
+---
+CAPTION 2 — THE CONFESSION
+Start with something uncomfortable — a fear, a mistake, a belief that held her back. Walk through the realisation moment by moment. Raw and honest. The kind people screenshot and send to their best friends because it says what they were thinking.
+
+---
+CAPTION 3 — THE DAY-IN-THE-LIFE
+Cinematic and specific. Walk through a moment — the coffee going cold, the notification sound, the kids in the background, the quiet before the day starts. Sensory details. Let the lifestyle and the longing do the selling.
+
+---
+HASHTAG BANK
+25 relevant hashtags for this niche and vibe`
+},
+
+threads:{
+  tab:'Threads',badge:'Section 5',bc:'b-lav',gc:'g-lav',
+  title:'Threads post <em>pack</em>',
+  desc:'Pick your niches and thread type. Get 5 ready-to-post Threads written in your voice — designed to start conversations and pull people into your DMs.',
+  inputs:[
+    {id:'t_niches',label:'Your niches (pick all that apply)',type:'multi',opts:NICHES},
+    {id:'t_type',label:'Thread type — pick one',type:'thread',opts:THREAD_TYPES},
+    {id:'t_keyword',label:'Keyword or offer (optional)',type:'input',placeholder:'e.g. INCOME, AURA, comment below...'}
+  ],
+  btn:'Generate my 5 threads',saveKey:'threads',
+  prompt:(d,s)=>{
+    const niches=d.t_niches||'faceless income, mum life';
+    const type=d.t_type||'Motivational';
+    const kw=d.t_keyword||'';
+    const persona=s.persona?s.persona.substring(0,300)+'...':'Warm, real, faceless AI creator. Mum energy. Honest and relatable.';
+    const emotions={'Motivational':'quiet confidence, earned hope, choosing yourself','Educational':'clarity, the relief of finally understanding, practical energy','Soft sell':'desire, aspiration, gentle pull of transformation','This or That':'playfulness, curiosity, people love picking a side','Unpopular opinion':'conviction, mild controversy, strong clear point of view','Fun & random':'lightness, humour, makes someone smile mid-scroll','Daily mum life':'exhaustion, love, funny chaos of real life, solidarity','Income truth':'honest confidence, realistic hope, the real journey','Hot take':'boldness, a clear stance, forces a yes or no reaction','Behind the scenes':'trust, realness, feeling let in on something'}[type]||'warmth, genuine human connection';
+    return`Write 5 Threads posts for a ${niches} creator.
+Thread type: ${type}
+Persona: ${persona}
+Emotion to create in the reader: ${emotions}
+
+Non-negotiable rules:
+— Write like a real human sharing a thought with a friend — not broadcasting, not marketing
+— Short natural sentences. Real line breaks where a human would pause.
+— No hashtags anywhere
+— No emojis unless one or two feel completely natural to the voice
+— Zero "hey guys", zero "I'm so excited to share"
+— Every thread must feel different — different angle, different emotion, different energy
+— Threads rewards conversation starters — every thread should make someone want to reply
+— Do NOT include colour palettes, font types, or design suggestions
+${kw?`— At least 2 of the 5 threads should include a natural soft CTA mentioning ${kw}`:''}
+
+THREAD 1
+[Full thread written exactly as it appears on Threads. Natural line breaks. 4 to 12 lines. No padding, no filler.]
+
+THREAD 2
+[Full thread text]
+
+THREAD 3
+[Full thread text]
+
+THREAD 4
+[Full thread text]
+
+THREAD 5
+[Full thread text]`;
+  }
+},
+
+dms:{
+  tab:'DM Flow',badge:'Section 6',bc:'b-mint',gc:'g-mint',
+  title:'DM conversion <em>flow</em>',
+  desc:'Someone commented your keyword. Here is exactly what to say — in the right order, at the right time, with warmth and zero pushy energy.',
+  inputs:[
+    {id:'dm_kw',label:'The keyword they commented',type:'input',placeholder:'e.g. INCOME, AURA...'},
+    {id:'dm_offer',label:'What are you sending or offering them?',type:'input',placeholder:'e.g. free guide, $37 Aura Engine AI, affiliate link...'}
+  ],
+  btn:'Write my DM sequence',saveKey:'dms',
+  prompt:(d,s)=>`Write a 4-message DM sequence with clear labels and timing for each.
+
+Keyword: "${d.dm_kw||'INCOME'}"
+Offer: "${d.dm_offer||'a free passive income guide'}"
+Persona: ${s.persona?s.persona.substring(0,200)+'...':'warm, genuine, not pushy, mum-coded, soft luxury'}
+
+Rules:
+— Every message must feel genuinely hand-typed and personal — never automated
+— Zero sales pressure in the first 3 messages
+— Do NOT include colour palettes, font types, or design suggestions
+
+MESSAGE 1 — THE OPENER
+When to send: Within minutes of their comment
+What to do: Acknowledge them personally. Deliver or set up what was promised.
+Tone: Warm, genuine, like you actually noticed them as a real person
+Max 65 words
+
+MESSAGE 2 — THE CONNECTION
+When to send: After they have had a moment with the content
+What to do: Ask one genuine question that opens a real conversation — not "did you get it?"
+Tone: Curious and caring, zero sales energy
+Max 55 words
+
+MESSAGE 3 — THE WARM FOLLOW-UP
+When to send: Only if no reply after 48 hours
+What to do: Give them a natural and easy way back in
+Tone: Soft, not desperate, no pressure at all
+Max 45 words
+
+MESSAGE 4 — THE SOFT PITCH
+When to send: Only after they engage and show genuine interest
+What to do: Lead naturally to the paid offer
+Tone: Trusted friend recommending something — zero pressure, zero urgency tricks
+Max 75 words
+
+---
+5 THINGS NEVER TO SAY IN DMs
+Each with a one-line reason why it kills the conversation and the sale`
+},
+
+plan:{
+  tab:'7-Day Plan',badge:'Section 7',bc:'b-mint',gc:'g-mint',
+  title:'7-day content <em>loop</em>',
+  desc:'Your complete weekly system. Built for someone with a 9-5 and kids. Nothing in this plan takes more than 30 minutes to create.',
+  inputs:[
+    {id:'main_offer',label:'Your main offer or affiliate product',type:'input',placeholder:'e.g. Aura Engine AI $37, Stan Store link, Beacons affiliate...'}
+  ],
+  btn:'Build my 7-day plan',saveKey:'plan',
+  prompt:(d,s)=>`Create a detailed 7-day content plan. Format each day clearly and consistently.
+
+Persona: ${s.persona?s.persona.substring(0,400)+'...':'Soft luxury AI creator, faceless income, mum, warm and real'}
+Main offer: ${d.main_offer||'Aura Engine AI'}
+
+This person has a 9-5 job and children at home. Nothing in this plan takes more than 30 minutes to create.
+Do NOT include any colour palette suggestions or font recommendations anywhere.
+
+DAY [number] — [Day name]
+Platform: [Instagram or Threads]
+Format: [Reel / Carousel / Story sequence / Thread]
+Time to create: [X minutes]
+Vibe: [2–3 words]
+Hook: [The specific opening line or first frame — make it real and specific]
+What it shows and does: [3–4 sentences — what this post shows, says, and achieves. Specific enough to actually use without thinking.]
+CTA: [Exact keyword and what they get]
+
+---
+THE WEEKLY ARC
+How these 7 posts work together as a complete system. The emotional journey from Day 1 to Day 7. How trust builds, curiosity grows, and the offer lands naturally.
+
+HOW TO REPEAT IT
+Same structure next week — what stays the same, what changes, how to keep it feeling fresh.
+
+QUICK WIN POST
+The single post most likely to drive DMs within 48 hours and the specific reason why.`
+}
+
+};
+
+let path='beginner',step=0,saved={},done=new Set(),loading=false,misLoading=false;
+const multi={};
+
+window.startApp=function(p){
+  path=p;step=0;
+  document.getElementById('splash').style.display='none';
+  const a=document.getElementById('app');
+  a.style.display='flex';a.style.flexDirection='column';
+  renderAll();
+}
+function startApp(p){window.startApp(p);}
+const steps=()=>PATHS[path];
+const total=()=>steps().length;
+const secId=()=>steps()[step];
+const sec=()=>SECTIONS[secId()];
+
+function renderAll(){
+  document.getElementById('stotal').textContent=total();
+  renderNav();renderSec();
+}
+
+function renderNav(){
+  document.getElementById('nav-wrap').innerHTML=steps().map((id,i)=>{
+    const s=SECTIONS[id];
+    return`<button class="nt${i===step?' active':''}${done.has(id)?' done':''}" data-action="goTo" data-arg="${i}">${s.tab}</button>`;
+  }).join('');
+}
+
+function renderSec(){
+  const s=sec();const sid=secId();
+  document.getElementById('snum').textContent=step+1;
+  document.getElementById('pfill').style.width=((step+1)/total()*100)+'%';
+  if(!multi[sid])multi[sid]={};
+
+  const pbar=saved.persona&&sid!=='identity'
+    ?`<div class="persona-bar show"><div class="pb-lbl">Active persona</div><div class="pb-txt">${saved.persona.substring(0,200)}...</div></div>`:'';
+
+  const tb=s.showTools?`<div class="tool-bar">
+    <div class="tool-bar-lbl">Create your AI avatar using</div>
+    <div class="tool-bar-txt">The prompt this generates is paste-ready for any of these tools:</div>
+    <div class="tool-chips"><span class="chip">Higgsfield</span><span class="chip">OpenArt</span><span class="chip">Gemini</span><span class="chip">Google Flow</span></div>
+  </div>`:'';
+
+  const inps=s.inputs.map(inp=>{
+    const sv=saved['fd_'+sid+'_'+inp.id]||'';
+    if(inp.type==='multi'){
+      const sel=multi[sid][inp.id]||[];
+      return`<div class="field"><label class="fl">${inp.label}</label>
+        <div class="tags-row">${inp.opts.map(o=>`<button class="tag${sel.includes(o)?' on':''}" data-action="togM" data-arg="${sid}|${inp.id}|${o}" ">${o}</button>`).join('')}</div>
+        <input type="hidden" id="f_${inp.id}" value="${sel.join(', ')}"></div>`;
+    }
+    if(inp.type==='single'){
+      return`<div class="field"><label class="fl">${inp.label}</label>
+        <div class="tags-row">${inp.opts.map(o=>`<button class="tag single${sv===o?' on':''}" data-action="togS" data-arg="${sid}|${inp.id}|${o}" ">${o}</button>`).join('')}</div>
+        <input type="hidden" id="f_${inp.id}" value="${sv}"></div>`;
+    }
+    if(inp.type==='thread'){
+      return`<div class="field"><label class="fl">${inp.label}</label>
+        <div class="tags-row">${inp.opts.map(o=>`<button class="tag thread${sv===o?' on':''}" data-action="togT" data-arg="${sid}|${inp.id}|${o}" ">${o}</button>`).join('')}</div>
+        <input type="hidden" id="f_${inp.id}" value="${sv}"></div>`;
+    }
+    if(inp.type==='textarea'){
+      return`<div class="field"><label class="fl">${inp.label}</label><textarea id="f_${inp.id}" placeholder="${inp.placeholder||''}" rows="3">${sv}</textarea></div>`;
+
+```
+}
+return`<div class="field"><label class="fl">${inp.label}</label><input type="text" id="f_${inp.id}" placeholder="${inp.placeholder||''}" value="${sv}"></div>`;
+```
+
+}).join(’’);
+
+let action=’’;
+if(sid===‘daily’){
+const curFmt=saved[‘daily_fmt’]||’’;
+const mainOut=saved[‘daily’]||’’;
+const misOut=saved[‘daily_mis’]||’’;
+action=` <div class="field" style="margin-top:1.75rem"> <label class="fl">Choose your format then generate</label> <div class="fmt-row"> <button class="fmt-btn${curFmt==='Reel'?' active':''}" data-action="genDaily" data-arg="Reel"> <span class="fmt-icon">▶</span> <span class="fmt-label">Reel</span> <span class="fmt-sub">Hook + image + 8-sec video prompt</span> </button> <button class="fmt-btn${curFmt==='Carousel'?' active':''}" data-action="genDaily" data-arg="Carousel"> <span class="fmt-icon">◫</span> <span class="fmt-label">Carousel</span> <span class="fmt-sub">8 slides with text overlays</span> </button> </div> <div class="hint">Click a format above to generate your visual brief — then hit "Make it sell" for your caption and CTA.</div> </div> <div id="daily-out"></div>`;
+if(mainOut){
+setTimeout(()=>{
+const w=document.getElementById(‘daily-out’);
+if(w)w.innerHTML=buildDailyCard(mainOut,misOut);
+},0);
+}
+} else {
+const out=saved[s.saveKey];
+action=` <button class="gen-btn ${s.gc}" id="gbtn" data-action="doGen">${s.btn}</button> <div class="out-wrap"><div class="out-card"> <div class="out-head"> <span class="out-title">Output</span> <div class="out-btns">${out?`<button class="sm-btn" data-action="doCopy">Copy</button><button class="sm-btn" data-action="doRegen">Regenerate</button>`:''}</div> </div> <div class="out-body" id="out-body">${out?fmtOut(out):'<span class="out-empty">Your generated content will appear here...</span>'}</div> <div class="out-foot"> <span class="copied" id="copied">Copied</span> ${out&&step<total()-1?`<button class="next-btn" data-action="goTo" data-arg="${step+1}">Next section →</button>`:''} ${out&&step===total()-1?`<span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#806888">System complete ✦</span>`:''} </div> </div></div>`;
+}
+
+document.getElementById(‘sec-wrap’).innerHTML=`${pbar}${tb}<span class="badge ${s.bc}">${s.badge}</span><h2 class="sec-title">${s.title}</h2><p class="sec-desc">${s.desc}</p>${inps}${action}`;
+window.scrollTo({top:0,behavior:‘smooth’});
+}
+
+function buildDailyCard(mainTxt,misTxt){
+const fmt=saved[‘daily_fmt’]||’’;
+const ctaData=saved[‘daily_cta’]||{};
+const ctaStrip=ctaData.keyword?`<div class="cta-strip">
+<div class="cta-strip-lbl">Conversion kit</div>
+<div class="cta-row">
+<div class="cta-box"><div class="cta-box-lbl">Comment CTA</div><div class="cta-box-val">${esc(ctaData.cta)}</div></div>
+<div class="cta-box"><div class="cta-box-lbl">Keyword</div><div class="kw-big">${esc(ctaData.keyword)}</div></div>
+<div class="cta-box"><div class="cta-box-lbl">DM opener</div><div class="cta-box-val">${esc(ctaData.dm)}</div></div>
+</div>
+
+  </div>`:'';
+
+return`<div class="out-wrap"><div class="out-card"> <div class="out-head"> <span class="out-title">${fmt} — visual brief</span> <div class="out-btns"> <button class="sm-btn" data-action="cpTxt" data-arg="daily">Copy</button> <button class="sm-btn" data-action="regenDaily">Regenerate</button> <button class="mis-btn" id="mis-btn" data-action="makeItSell">Make it sell</button> </div> </div> <div class="out-body">${fmtOut(mainTxt)}</div> ${misTxt?`<div style="border-top:1px solid rgba(255,255,255,0.18)">
+<div class="out-head"><span class="out-title" style="color:#ffbe70">Caption & CTA</span>
+<div class="out-btns"><button class="sm-btn" data-action="cpTxt" data-arg="daily_mis">Copy</button></div>
+</div>
+<div class="out-body">${fmtOut(misTxt)}</div>
+</div>`:`<div style="padding:1rem 1.75rem;border-top:1px solid rgba(255,255,255,0.18)">
+<p style="font-size:14px;color:#806888;font-style:italic;font-family:'Cormorant Garamond',serif">Hit “Make it sell” to generate your caption and CTA</p>
+</div>`} ${ctaStrip} <div class="out-foot"> <span class="copied" id="copied">Copied</span> ${step<total()-1?`<button class="next-btn" data-action="goTo" data-arg="${step+1}">Next section →</button>`:’’}
+</div>
+
+  </div></div>`;
+}
+
+function fmtOut(txt){
+return`<div style="white-space:pre-wrap">${esc(txt) .replace(/\*\*(.+?)\*\*/g,'<strong class="out-strong">$1</strong>') .replace(/^## (.+)$/gm,'<span class="out-h2">$1</span>') .replace(/^(CONCEPT|HOOK|AI IMAGE PROMPT.*?|8-SECOND VIDEO PROMPT|TEXT OVERLAY|CAPTION|SLIDES|CTA STRIP|THREAD \d+|HASHTAG BANK|THE WEEKLY ARC|HOW TO REPEAT IT|QUICK WIN POST|5 THINGS NEVER.*?|MESSAGE \d+.*?|CAPTION \d+.*?|CAPTION 1.*?|CAPTION 2.*?|CAPTION 3.*?)$/gm,'<span class="out-lbl">$1</span>') .replace(/^---+$/gm,'<span class="out-hr"></span>') }</div>`;
+}
+
+function esc(t){return(t||’’).replace(/&/g,’&’).replace(/</g,’<’).replace(/>/g,’>’)}
+
+function togM(sid,id,val,btn){
+if(!multi[sid])multi[sid]={};
+if(!multi[sid][id])multi[sid][id]=[];
+const arr=multi[sid][id];
+const i=arr.indexOf(val);
+if(i>-1){arr.splice(i,1);btn.classList.remove(‘on’)}
+else{arr.push(val);btn.classList.add(‘on’)}
+const h=document.getElementById(‘f_’+id);
+if(h)h.value=arr.join(’, ‘);
+saved[‘fd_’+sid+’_’+id]=arr.join(’, ’);
+}
+
+function togS(sid,id,val,btn){
+btn.closest(’.tags-row’).querySelectorAll(’.tag’).forEach(t=>t.classList.remove(‘on’));
+btn.classList.add(‘on’);
+document.getElementById(‘f_’+id).value=val;
+saved[‘fd_’+sid+’_’+id]=val;
+}
+
+function togT(sid,id,val,btn){
+btn.closest(’.tags-row’).querySelectorAll(’.tag’).forEach(t=>t.classList.remove(‘on’));
+btn.classList.add(‘on’);
+document.getElementById(‘f_’+id).value=val;
+saved[‘fd_’+sid+’_’+id]=val;
+}
+
+function getVals(){
+const d={};const sid=secId();
+sec().inputs.forEach(inp=>{
+const el=document.getElementById(‘f_’+inp.id);
+if(el){d[inp.id]=el.value;saved[‘fd_’+sid+’_’+inp.id]=el.value;}
+});
+return d;
+}
+
+function getDailyVals(){
+const sid=‘daily’;
+if(!multi[sid])multi[sid]={};
+const sel=multi[sid][‘niches’]||[];
+const niches=sel.length>0?sel.join(’, ’):(saved[‘fd_daily_niches’]||‘faceless income, mum life’);
+const style=saved[‘fd_daily_style’]||‘motivational’;
+return{niches,style};
+}
+
+function buildVisualPrompt(fmt,niches,style){
+const persona=saved.persona?saved.persona.substring(0,500)+’…’:‘Faceless AI content creator — warm, real, aspirational, mum energy meets soft luxury.’;
+const rules=`Rules: — Say "same person from the reference image" in every image/video prompt — never physical descriptions or names — Outfit must be fully described every time: specific clothing items, fabric type, fit, and any accessories — Every image prompt must include: camera shot type, camera angle, lens style, and specific lighting — Do NOT include colour palettes, font types, or design direction anywhere in the output — All prompts must be long, detailed, and paste-ready for Higgsfield, OpenArt, Gemini, or Google Flow`;
+
+if(fmt===‘Carousel’) return`Create a complete Carousel visual brief.
+Niches: ${niches} | Content style: ${style}
+Persona: ${persona}
+${rules}
+
+CONCEPT
+2–3 sentences. What story does this carousel tell? What does the viewer feel by the last slide?
+
+AI IMAGE PROMPT
+This is the base visual world for all 8 slides. Paste into Higgsfield, OpenArt, Gemini, or Google Flow.
+Same person from the reference image — [outfit: specific clothing items, fabric, fit e.g. oversized cream cashmere knit tucked into wide-leg camel trousers, gold hoop earrings, tan leather slides] — [setting: specific location with detail e.g. sitting at a marble kitchen island, morning light filling the room, fresh flowers in background] — [camera: shot type and angle e.g. medium wide shot, slightly elevated angle looking down, eye-level editorial frame] — [lens: e.g. 85mm portrait lens, shallow depth of field, subject sharp background softly blurred] — [lighting: specific e.g. soft warm morning light from a large left-side window, golden hour glow through sheer curtains, bright airy natural light] — [mood] — photorealistic, ultra high quality, cinematic, sharp focus, 4K.
+Note: For each slide, recreate this same world with a slightly different angle, pose, or background element.
+
+SLIDES (8 slides)
+Slide 1 — Hook: [what this slide shows] | Overlay: [exact words that make them swipe immediately]
+Slide 2: [story beat or value point] | Overlay: [exact words]
+Slide 3: [story beat or value point] | Overlay: [exact words]
+Slide 4: [story beat or value point] | Overlay: [exact words]
+Slide 5: [story beat or value point] | Overlay: [exact words]
+Slide 6: [emotional or vulnerable moment] | Overlay: [exact words]
+Slide 7: [proof or transformation] | Overlay: [exact words]
+Slide 8 — CTA: [what this slide shows] | Overlay: Comment [KEYWORD] and I’ll send you [the thing]`;
+
+return`Create a complete Reel visual brief.
+Niches: ${niches} | Content style: ${style}
+Persona: ${persona}
+${rules}
+
+CONCEPT
+2–3 sentences. What story does this reel tell? What emotion does it leave the viewer with?
+
+HOOK
+Exact text on screen in the first 2 seconds. One line. Stops the scroll completely.
+
+AI IMAGE PROMPT (reel cover — paste into Higgsfield, OpenArt, Gemini, or Google Flow)
+Same person from the reference image — [outfit: specific clothing items, fabric, fit e.g. silk slip dress in ivory, delicate gold chain necklace, strappy heeled sandals] — [setting: specific location e.g. standing at floor-to-ceiling windows of a luxury hotel room, city skyline behind her] — [camera: shot type and angle e.g. full body wide shot, slightly low angle, subject centered] — [lens: e.g. 35mm cinematic lens, natural perspective, everything in sharp focus] — [lighting: e.g. warm golden late afternoon sun flooding through the windows from the right, soft lens flare] — [mood] — photorealistic, ultra high quality, cinematic, 4K.
+
+8-SECOND VIDEO PROMPT (paste into Higgsfield or Google Flow)
+Same person from the reference image — [describe exactly what she is doing in this 8 seconds: the action, the movement, how she moves e.g. she slowly sets a coffee cup down on a marble surface, looks up and softly smiles, hair falls across her face] — [setting] — [camera movement if any e.g. slow gentle push-in, static tripod shot, subtle hand-held sway] — [lighting] — [the overall mood this 8 seconds creates]. Photorealistic, ultra high quality, cinematic, 4K.
+
+TEXT OVERLAY
+Exact words on screen during the reel. Maximum 8 words. Short, punchy, and emotionally resonant.`;
+}
+
+function buildMisPrompt(fmt,niches,style,brief){
+const persona=saved.persona?saved.persona.substring(0,300)+’…’:‘Warm, real, faceless AI creator, mum energy, soft luxury.’;
+return`Write the caption and CTA for this ${fmt}.
+Niches: ${niches} | Style: ${style}
+Persona: ${persona}
+
+Context from the visual brief:
+${brief.substring(0,800)}
+
+Non-negotiable rules:
+— Write like a real human — warm, honest, a little vulnerable, occasionally funny
+— Include a genuine emotional moment: joy, exhaustion, doubt, pride, a small win
+— Weave in buyer psychology naturally: transformation, desire, social proof, curiosity, or FOMO
+— Minimum 900 characters for the caption — this is a hard limit
+— Do NOT include colour palettes, font types, or design suggestions
+
+CAPTION
+[Full caption — minimum 900 characters — real human voice, emotional, specific, match the ${style} energy. Let small real details make the reader feel seen. Build naturally to the CTA at the end.]
+
+CTA STRIP
+Comment CTA: [Exact sentence for end of caption — natural and warm, not salesy]
+Keyword: [ONE word in ALL CAPS]
+DM Trigger: [First message to send when they comment — warm, personal, feels hand-typed, maximum 50 words]`;
+}
+
+function parseCTA(txt){
+const c=txt.match(/Comment CTA[:\s]+([^\n]{10,})/i);
+const k=txt.match(/Keyword[:\s]*[?([A-Z]{2,15})]?/i);
+const dm=txt.match(/DM Trigger[:\s]+([^\n]{10,})/i);
+return{cta:c?c[1].trim().replace(/^[|]$/g,’’):’’,keyword:k?k[1].trim():’’,dm:dm?dm[1].trim().replace(/^[|]$/g,’’):’’};
+}
+
+async function api(prompt,max){
+const r=await fetch(‘https://api.anthropic.com/v1/messages’,{
+method:‘POST’,
+headers:{‘Content-Type’:‘application/json’,‘x-api-key’:API_KEY,‘anthropic-version’:‘2023-06-01’,‘anthropic-dangerous-direct-browser-access’:‘true’},
+body:JSON.stringify({
+model:‘claude-sonnet-4-20250514’,
+max_tokens:max||2500,
+system:`You are a content strategist for faceless AI digital creators. Every output is real, specific, and immediately usable.
+
+Absolute rules:
+— “Same person from the reference image” in every image/video prompt — never physical features or names
+— Outfits fully described: items, fabric, fit, accessories — never vague
+— Every image prompt includes: camera shot type, angle, lens style, and specific lighting
+— Captions are real human voice — warm, raw, honest, occasionally funny or vulnerable
+— Genuine emotion in every piece: exhaustion, small wins, doubt, joy, pride
+— NEVER include colour palettes, font types, or design suggestions in any output
+— Meet all minimum character/length requirements
+— Format clearly for mobile reading`,
+messages:[{role:‘user’,content:prompt}]
+})
+});
+const j=await r.json();
+if(j.error)throw new Error(j.error.message||‘API error’);
+return j.content?.[0]?.text||’’;
+}
+
+async function genDaily(fmt,btn){
+if(loading)return;
+const vals=getDailyVals();
+saved[‘daily_fmt’]=fmt;
+delete saved[‘daily’];delete saved[‘daily_mis’];delete saved[‘daily_cta’];
+document.querySelectorAll(’.fmt-btn’).forEach(b=>b.classList.remove(‘active’));
+btn.classList.add(‘active’);
+const w=document.getElementById(‘daily-out’);
+w.innerHTML=`<div class="out-wrap"><div class="out-card"><div class="loading-box"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><p class="loading-txt">Building your ${fmt}...</p></div></div></div>`;
+loading=true;
+try{
+const txt=await api(buildVisualPrompt(fmt,vals.niches,vals.style));
+if(!txt)throw new Error(‘empty’);
+saved[‘daily’]=txt;
+done.add(‘daily’);renderNav();
+w.innerHTML=buildDailyCard(txt,’’);
+}catch(e){
+w.innerHTML=`<div style="padding:1.5rem"><span style="color:#ff99aa;font-size:15px">Error: ${e.message||'Check your API key.'}</span></div>`;
+}
+loading=false;
+}
+
+async function makeItSell(){
+if(misLoading||!saved.daily)return;
+misLoading=true;
+const mb=document.getElementById(‘mis-btn’);
+if(mb){mb.disabled=true;mb.textContent=‘Writing…’;}
+const vals=getDailyVals();
+const fmt=saved[‘daily_fmt’]||‘Reel’;
+try{
+const txt=await api(buildMisPrompt(fmt,vals.niches,vals.style,saved.daily),1800);
+if(!txt)throw new Error(‘empty’);
+saved[‘daily_mis’]=txt;
+saved[‘daily_cta’]=parseCTA(txt);
+const w=document.getElementById(‘daily-out’);
+if(w)w.innerHTML=buildDailyCard(saved.daily,txt);
+}catch(e){
+if(mb){mb.disabled=false;mb.textContent=‘Make it sell’;}
+}
+misLoading=false;
+}
+
+async function regenDaily(){
+delete saved[‘daily’];delete saved[‘daily_mis’];delete saved[‘daily_cta’];
+const fmt=saved[‘daily_fmt’]||‘Reel’;
+const btn=document.querySelector(’.fmt-btn.active’);
+if(btn)genDaily(fmt,btn);
+}
+
+function cpTxt(txt){
+navigator.clipboard.writeText(txt||’’).then(()=>{
+const t=document.getElementById(‘copied’);
+if(t){t.classList.add(‘show’);setTimeout(()=>t.classList.remove(‘show’),2500);}
+});
+}
+
+async function doGen(){
+if(loading)return;loading=true;
+const d=getVals();const s=sec();
+const btn=document.getElementById(‘gbtn’);
+if(btn){btn.disabled=true;btn.textContent=‘Generating…’;}
+const ob=document.getElementById(‘out-body’);
+if(ob)ob.innerHTML=`<div class="loading-box"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><p class="loading-txt">Creating your content...</p></div>`;
+try{
+const txt=await api(s.prompt(d,saved));
+if(!txt)throw new Error(‘empty’);
+saved[s.saveKey]=txt;done.add(secId());
+renderNav();renderSec();
+}catch(e){
+if(ob)ob.innerHTML=`<span style="color:#ff99aa;font-size:15px">Error: ${e.message||'Check your API key.'}</span>`;
+if(btn){btn.disabled=false;btn.textContent=s.btn;}
+}
+loading=false;
+}
+
+function doRegen(){const s=sec();delete saved[s.saveKey];done.delete(secId());renderSec();doGen();}
+function doCopy(){cpTxt(saved[sec().saveKey]);}
+function goTo(i){step=i;renderAll();}
+
+// Attach splash button listeners after DOM ready
+var _b=document.getElementById(‘btn-beginner’);
+var _e=document.getElementById(‘btn-existing’);
+if(_b){
+_b.addEventListener(‘click’,function(){startApp(‘beginner’);});
+_b.addEventListener(‘touchend’,function(e){e.preventDefault();startApp(‘beginner’);});
+}
+if(_e){
+_e.addEventListener(‘click’,function(){startApp(‘existing’);});
+_e.addEventListener(‘touchend’,function(e){e.preventDefault();startApp(‘existing’);});
+}
+</script>
+
+</body>
+</html>
